@@ -1,0 +1,124 @@
+stages:
+  validate:
+    cmd: python src/validate.py
+    deps: [src/validate.py, src/utils.py, data/raw/bbc-text.csv]
+    params:
+      - conf/data/bbc.yaml:
+          - raw_path
+          - text_col
+          - label_col
+          - labels
+    outs:
+      - reports/validation.json:
+          cache: false
+
+  prepare:
+    cmd: python src/prepare.py +variant=ml
+    deps: [src/prepare.py, src/preprocessing.py, data/raw/bbc-text.csv, reports/validation.json]
+    params:
+      - conf/config.yaml:
+          - seed
+      - conf/data/bbc.yaml:
+          - test_size
+          - text_col
+          - label_col
+      - conf/preprocess/default.yaml:
+          - ml
+          - keep_words
+    outs: [data/prepared/ml]
+
+  prepare_dl:
+    cmd: python src/prepare.py +variant=dl
+    deps: [src/prepare.py, src/preprocessing.py, data/raw/bbc-text.csv, reports/validation.json]
+    params:
+      - conf/config.yaml:
+          - seed
+      - conf/data/bbc.yaml:
+          - test_size
+          - text_col
+          - label_col
+      - conf/preprocess/default.yaml:
+          - dl
+          - keep_words
+    outs: [data/prepared/dl]
+
+  features:
+    cmd: python src/featurize.py
+    deps: [src/featurize.py, data/prepared/ml]
+    params:
+      - conf/features/tfidf.yaml:
+    outs: [data/features]
+
+  train:
+    foreach: [logreg, naive_bayes]
+    do:
+      cmd: python src/train.py model=${item}
+      deps: [src/train.py, src/tracking.py, src/utils.py, data/features, data/prepared/ml]
+      params:
+        - conf/config.yaml:
+            - seed
+        - conf/data/bbc.yaml:
+            - labels
+        - conf/model/${item}.yaml:
+      outs:
+        - models/${item}
+
+  train_lstm:
+    cmd: python src/train.py model=lstm
+    deps: [src/train.py, src/lstm.py, src/tracking.py, src/utils.py, data/prepared/dl]
+    params:
+      - conf/config.yaml:
+          - seed
+      - conf/data/bbc.yaml:
+          - labels
+      - conf/model/lstm.yaml:
+    outs: [models/lstm]
+
+  evaluate:
+    foreach: [logreg, naive_bayes, lstm]
+    do:
+      cmd: python src/evaluate.py model=${item}
+      deps:
+        - src/evaluate.py
+        - src/utils.py
+        - data/raw/bbc-text.csv
+        - models/${item}
+      params:
+        - conf/data/bbc.yaml:
+            - labels
+      outs:
+        - plots/confusion_${item}.png:
+            cache: false
+        - plots/errors_${item}.csv:
+            cache: false
+      metrics:
+        - metrics/${item}.json:
+            cache: false
+      plots:
+        - plots/confusion_${item}.csv:
+            template: confusion
+            x: actual
+            y: predicted
+            cache: false
+
+  wordclouds:
+    cmd: python src/wordclouds.py
+    deps: [src/wordclouds.py, src/utils.py, data/prepared/ml]
+    params:
+      - conf/config.yaml:
+          - seed
+    outs: [plots/wordclouds]
+
+  quality_gate:
+    cmd: python src/quality_gate.py
+    deps:
+      - src/quality_gate.py
+      - metrics/logreg.json
+      - metrics/naive_bayes.json
+      - metrics/lstm.json
+    params:
+      - conf/data/bbc.yaml:
+          - min_accuracy
+    outs:
+      - reports/quality_gate.json:
+          cache: false
