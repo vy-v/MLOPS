@@ -1,0 +1,9 @@
+defaults:
+  - data: bbc
+  - preprocess: default
+  - features: tfidf
+  - model: logreg
+  - tracking: mlflow
+  - _self_
+
+seed: 42

@@ -1,0 +1,4 @@
+name: naive_bayes
+kind: classical
+alpha: 1.0
+fit_prior: true

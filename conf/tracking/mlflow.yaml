@@ -1,0 +1,4 @@
+uri: http://127.0.0.1:5000     # overridden by the MLFLOW_TRACKING_URI variable
+fallback_uri: file:./mlruns
+experiment: bbc-classification
+timeout: 3

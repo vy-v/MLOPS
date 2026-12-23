@@ -1,0 +1,18 @@
+# Classical models. The defaults reproduce what Main_ML.py really does:
+# its link / non-letter cleaning was computed but never used by the model.
+ml:
+  lowercase: true
+  remove_links: false
+  remove_non_alpha: false
+  remove_stopwords: true
+  lemmatize: true
+  min_token_length: 2
+# LSTM (as in Main_DL.py)
+dl:
+  stem: true
+  remove_stopwords: true
+# Words removed from the NLTK English stopword list (they are kept in the texts)
+keep_words: [my, "haven't", "aren't", can, "no", why, through, herself, she, he, himself,
+  you, "you're", myself, not, here, some, do, does, did, will, "don't", "doesn't", "didn't",
+  "won't", should, "should've", "couldn't", "mightn't", "mustn't", "shouldn't", "hadn't",
+  "wasn't", "wouldn't"]
