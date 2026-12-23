@@ -1,0 +1,19 @@
+__pycache__/
+.venv/
+.pytest_cache/
+
+# data: only the .dvc pointers go to Git
+/data/raw/*
+!/data/raw/*.dvc
+!/data/raw/.gitignore
+!/data/raw/.gitkeep
+/data/prepared/
+/data/features/
+
+/models/
+/mlruns/
+/mlartifacts/
+mlflow.db
+/outputs/
+/multirun/
+reports/validation_failures.csv
