@@ -17,3 +17,4 @@ mlflow.db
 /outputs/
 /multirun/
 reports/validation_failures.csv
+.DS_Store
