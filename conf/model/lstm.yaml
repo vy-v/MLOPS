@@ -5,7 +5,8 @@ vocabulary_size: 15000
 max_text_len: 300
 emb_dim: 256
 # spatial_dropout: 0.8
-spatial_dropout: 0.4
+# spatial_dropout: 0.4
+spatial_dropout: 0.1
 # lstm_units: 300
 lstm_units: 128
 # lstm_dropout: 0.5
