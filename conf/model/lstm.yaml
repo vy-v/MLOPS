@@ -12,7 +12,7 @@ dropout: 0.3
 learning_rate: 0.001
 batch_size: 50
 epochs: 25
-val_size: 0.1          
+val_size: 0.1
 early_stopping_patience: 10
 lr_factor: 0.1
 lr_patience: 5

@@ -31,7 +31,7 @@ def clean_ml(texts, cfg, keep_words):
     for text in texts:
         if cfg["lowercase"]:
             text = text.lower()
-        if cfg["remove_links"]:  
+        if cfg["remove_links"]:
             text = re.sub(r"http\S+", " ", text)
         if cfg["remove_non_alpha"]:
             text = re.sub(r"[^a-zA-Z']", " ", text)
