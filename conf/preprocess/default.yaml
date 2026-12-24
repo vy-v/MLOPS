@@ -1,5 +1,3 @@
-# Classical models. The defaults reproduce what Main_ML.py really does:
-# its link / non-letter cleaning was computed but never used by the model.
 ml:
   lowercase: true
   remove_links: false
@@ -7,11 +5,9 @@ ml:
   remove_stopwords: true
   lemmatize: false
   min_token_length: 2
-# LSTM (as in Main_DL.py)
 dl:
   stem: true
   remove_stopwords: true
-# Words removed from the NLTK English stopword list (they are kept in the texts)
 keep_words:
 - my
 - haven't

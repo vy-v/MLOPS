@@ -2,7 +2,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# data: only the .dvc pointers go to Git
 /data/raw/*
 !/data/raw/*.dvc
 !/data/raw/.gitignore

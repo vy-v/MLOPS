@@ -1,4 +1,3 @@
-"""Stage `features`: TF-IDF fitted on the train set only."""
 from pathlib import Path
 
 import hydra
@@ -22,7 +21,6 @@ def main(cfg):
     in_dir = Path(cfg.data.prepared_dir) / "ml"
     out_dir = Path(cfg.data.features_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    # keep_default_na=False: an article cleaned to "" must stay a string
     train = pd.read_csv(in_dir / "train.csv", keep_default_na=False)
     test = pd.read_csv(in_dir / "test.csv", keep_default_na=False)
 

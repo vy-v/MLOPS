@@ -1,4 +1,3 @@
-"""Stage `wordclouds`: one cloud per class, from the train set."""
 import hydra
 import pandas as pd
 

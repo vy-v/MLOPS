@@ -1,4 +1,3 @@
-"""Seeds, JSON output, metrics and plots shared by the stages."""
 import json
 import random
 from pathlib import Path
@@ -39,7 +38,6 @@ def save_confusion_matrix(y_true, y_pred, labels, path):
 
 
 def save_wordclouds(texts, labels, classes, out_dir, seed):
-    """One word cloud per class."""
     from wordcloud import WordCloud
 
     out_dir = Path(out_dir)

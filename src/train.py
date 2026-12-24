@@ -1,8 +1,3 @@
-"""Stage `train`: fit one model, log the run in MLflow, save model and test predictions.
-
-    python src/train.py model=logreg model.C=4
-    python src/train.py --multirun model=logreg model.C=0.5,2,8
-"""
 import tempfile
 from pathlib import Path
 
@@ -36,7 +31,6 @@ def train_classical(cfg, out_dir):
     clf.fit(sparse.load_npz(feats / "X_train.npz"), y_train)
     joblib.dump(clf, out_dir / "model.joblib")
     y_pred = clf.predict(sparse.load_npz(feats / "X_test.npz"))
-    # vectorizer + classifier: the logged model accepts cleaned text directly
     full = Pipeline([("features", joblib.load(feats / "vectorizer.joblib")), ("clf", clf)])
     return test, y_pred, full
 

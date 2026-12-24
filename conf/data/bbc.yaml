@@ -6,6 +6,4 @@ test_size: 0.25
 prepared_dir: data/prepared
 features_dir: data/features
 models_dir: models
-# Quality gate: the reference LogReg reaches 0.9658. With about 557 test articles the
-# standard error is about 0.8 point, so 0.95 is roughly two standard errors below it.
 min_accuracy: 0.95

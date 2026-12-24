@@ -1,8 +1,3 @@
-"""Stages `prepare` and `prepare_dl`: split, then clean.
-
-Run with `+variant=ml` or `+variant=dl`. Both use the same seed and test size,
-so the two variants contain exactly the same articles in train and test.
-"""
 from pathlib import Path
 
 import hydra

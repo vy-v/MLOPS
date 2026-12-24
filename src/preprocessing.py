@@ -1,9 +1,7 @@
-"""Text cleaning, kept equivalent to Main_ML.py and Main_DL.py."""
 import re
 
 
 def ensure_nltk():
-    """Download the NLTK resources only when they are missing."""
     import nltk
 
     for name, path in [("stopwords", "corpora/stopwords"), ("wordnet", "corpora/wordnet.zip"),
@@ -22,7 +20,6 @@ def stopword_set(keep_words):
 
 
 def clean_ml(texts, cfg, keep_words):
-    """Cleaning used by the TF-IDF models. `cfg` is preprocess.ml."""
     stops = stopword_set(keep_words) if cfg["remove_stopwords"] else set()
     lemmatize = lambda word: word
     if cfg["lemmatize"]:
@@ -34,7 +31,7 @@ def clean_ml(texts, cfg, keep_words):
     for text in texts:
         if cfg["lowercase"]:
             text = text.lower()
-        if cfg["remove_links"]:  # before removing punctuation, or URLs are already broken
+        if cfg["remove_links"]:  
             text = re.sub(r"http\S+", " ", text)
         if cfg["remove_non_alpha"]:
             text = re.sub(r"[^a-zA-Z']", " ", text)
@@ -45,7 +42,6 @@ def clean_ml(texts, cfg, keep_words):
 
 
 def clean_dl(texts, cfg, keep_words):
-    """Cleaning used by the LSTM. `cfg` is preprocess.dl."""
     stops = stopword_set(keep_words) if cfg["remove_stopwords"] else set()
     stem = lambda word: word
     if cfg["stem"]:

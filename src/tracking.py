@@ -1,4 +1,3 @@
-"""MLflow set-up: server with local fallback, plus the tags linking a run to code and data."""
 import hashlib
 import os
 import subprocess
@@ -32,7 +31,6 @@ def _git(*args):
 
 
 def data_md5(raw_path):
-    """Hash of the file actually used, and whether it matches the committed .dvc pointer."""
     actual = hashlib.md5(Path(raw_path).read_bytes()).hexdigest()
     pointer = Path(f"{raw_path}.dvc")
     tracked = yaml.safe_load(pointer.read_text())["outs"][0]["md5"] if pointer.exists() else None

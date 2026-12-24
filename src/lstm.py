@@ -1,4 +1,3 @@
-"""Bidirectional LSTM of Main_DL.py, without its two test-set leaks."""
 import joblib
 import pandas as pd
 from sklearn.model_selection import train_test_split

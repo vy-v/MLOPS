@@ -1,4 +1,3 @@
-"""Stage `evaluate`: metrics, confusion matrix and misclassified articles of one model."""
 from pathlib import Path
 
 import hydra

@@ -1,9 +1,3 @@
-"""Record in MLflow a model trained outside the pipeline (BERT).
-
-    python src/log_external.py +name=bert +accuracy=<measured> +macro_f1=<measured>
-
-Only pass numbers you measured yourself on the same test split.
-"""
 import hydra
 
 from tracking import resolve_uri, run_tags

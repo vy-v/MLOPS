@@ -1,25 +1,18 @@
 name: lstm
 kind: lstm
 vocabulary_size: 15000
-# max_text_len: 768
 max_text_len: 300
 emb_dim: 256
-# spatial_dropout: 0.8
-# spatial_dropout: 0.4
 spatial_dropout: 0.1
-# lstm_units: 300
 lstm_units: 128
-# lstm_dropout: 0.5
 lstm_dropout: 0.2
-# recurrent_dropout: 0.5
 recurrent_dropout: 0.0
 dense_units: 64
-# dropout: 0.5
 dropout: 0.3
 learning_rate: 0.001
 batch_size: 50
 epochs: 25
-val_size: 0.1          # taken from the train set, so the test set stays unseen
+val_size: 0.1          
 early_stopping_patience: 10
 lr_factor: 0.1
 lr_patience: 5
