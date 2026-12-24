@@ -42,7 +42,7 @@ entertainment,entertainment
 politics,politics
 tech,tech
 sport,sport
-politics,sport
+politics,politics
 entertainment,entertainment
 entertainment,entertainment
 entertainment,entertainment
@@ -442,7 +442,7 @@ politics,business
 entertainment,entertainment
 sport,sport
 politics,politics
-business,entertainment
+business,business
 entertainment,entertainment
 business,business
 tech,tech
@@ -476,7 +476,7 @@ tech,tech
 sport,sport
 politics,politics
 business,business
-sport,politics
+sport,sport
 business,business
 sport,sport
 politics,politics
