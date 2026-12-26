@@ -58,6 +58,6 @@ pytest
 
 | Model | Accuracy | Macro F1 |
 |---|---|---|
-| Logistic Regression | 98.49% | 98.42% |
-| Multinomial Naive Bayes | 97.18% | 96.84% |
-| BiLSTM | 96.05% | 95.76% |
+| Logistic Regression | 99.06% | 98.96% |
+| Multinomial Naive Bayes | 98.87% | 98.69% |
+| BiLSTM | 97.18% | 97.08% |
