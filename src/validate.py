@@ -1,3 +1,4 @@
+"""Stage `validate`: Pandera schema on the raw data. Exits with code 1 on failure."""
 import sys
 from pathlib import Path
 

@@ -1,3 +1,4 @@
+"""Build data version 2 in place: remove duplicated texts. Run once, then `dvc add`."""
 import hydra
 import pandas as pd
 

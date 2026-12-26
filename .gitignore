@@ -2,10 +2,9 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-/data/raw/*
-!/data/raw/*.dvc
-!/data/raw/.gitignore
-!/data/raw/.gitkeep
+# data: only the .dvc pointers go to Git
+# only the data files: ignoring `data/raw/*` made DVC skip the whole folder
+/data/raw/*.csv
 /data/prepared/
 /data/features/
 

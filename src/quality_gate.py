@@ -1,3 +1,4 @@
+"""Stage `quality_gate`: fail when the best test accuracy is under the threshold."""
 import json
 import sys
 from pathlib import Path

@@ -1,4 +1,5 @@
 import sys
+import types
 from pathlib import Path
 
 import pandas as pd
@@ -6,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from preprocessing import clean_ml  # noqa: E402
+from preprocessing import clean_ml, stopword_set  # noqa: E402
 from tracking import data_md5, resolve_uri  # noqa: E402
 from utils import compute_metrics  # noqa: E402
 
@@ -45,3 +46,9 @@ def test_schema_rejects_bad_rows(text, label):
     schema = build_schema("text", "category", ["sport", "tech"])
     with pytest.raises(pa.errors.SchemaErrors):
         schema.validate(pd.DataFrame({"text": [text], "category": [label]}), lazy=True)
+
+
+def test_unquoted_no_is_still_kept(monkeypatch):
+    fake = types.SimpleNamespace(stopwords=types.SimpleNamespace(words=lambda _: ["no", "the"]))
+    monkeypatch.setitem(sys.modules, "nltk.corpus", fake)
+    assert stopword_set([False]) == {"the"}
