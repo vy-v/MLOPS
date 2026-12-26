@@ -3,10 +3,7 @@ __pycache__/
 .pytest_cache/
 
 # data: only the .dvc pointers go to Git
-/data/raw/*
-!/data/raw/*.dvc
-!/data/raw/.gitignore
-!/data/raw/.gitkeep
+/data/raw/*.csv
 /data/prepared/
 /data/features/
 
