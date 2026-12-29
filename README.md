@@ -61,3 +61,9 @@ pytest
 | Logistic Regression | 99.06% | 98.96% |
 | Multinomial Naive Bayes | 98.87% | 98.69% |
 | BiLSTM | 97.18% | 97.08% |
+| BERT (outside the pipeline) | 98.31% | 98.23% |
+
+## BERT
+
+`bert/train_bert.py` was run once on a Colab GPU, outside the DVC pipeline.
+Its outputs and library versions are in `bert/`. The model weights are not included.

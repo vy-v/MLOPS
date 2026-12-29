@@ -1,0 +1,41 @@
+{
+  "accuracy": 0.9830508474576272,
+  "macro_f1": 0.982274361926293,
+  "n_fit": 1433,
+  "n_val": 160,
+  "n_test": 531,
+  "data_md5": "b4d650461313850a9174855d5d31afac",
+  "seed": 42,
+  "model": "bert-base-uncased",
+  "epochs": 3,
+  "batch_size": 16,
+  "max_len": 512,
+  "lr": 2e-05,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.9767515208986071,
+      "val_loss": 0.28516681492328644,
+      "val_accuracy": 0.95625
+    },
+    {
+      "epoch": 2,
+      "loss": 0.11539190258416865,
+      "val_loss": 0.12224610000848771,
+      "val_accuracy": 0.9625
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0372163907935222,
+      "val_loss": 0.13817695090547205,
+      "val_accuracy": 0.9625
+    }
+  ],
+  "gpu": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3"
+  }
+}
